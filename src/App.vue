@@ -10,7 +10,7 @@ const startSessionUseCase = new StartSessionUseCaseImpl(
   new LocalStorageTimerRepository(),
   new BrowserTimerService(),
 )
-const { currentTimer, startSession } = useSessionManager(startSessionUseCase)
+const { currentTimer, startSession, currentSession } = useSessionManager(startSessionUseCase)
 
 async function startTimerOnClick(): Promise<void> {
   await startSession()
@@ -22,6 +22,7 @@ async function startTimerOnClick(): Promise<void> {
     <h1 class="text-2xl font-medium text-neutral-950 dark:text-amber-600">pomo</h1>
   </header>
   <div class="flex flex-col items-center justify-center gap-6 grow">
+    <p>{{ currentSession.sessionType }}</p>
     <TimerDisplay :timer="currentTimer" class="text-7xl md:text-9xl font-bold text-amber-600" />
     <StartTimerBtn @click="startTimerOnClick">start</StartTimerBtn>
   </div>
